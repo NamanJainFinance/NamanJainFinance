@@ -50,7 +50,7 @@ else{
     <label class="result-field"><span>Expected annual return (%)</span><input type="number" id="rate" name="rate" min="0" max="100" step=".1" required></label>
     <label class="result-field"><span>Investment horizon (years)</span><input type="number" id="years" name="years" min="1" max="60" step="1" required></label>
     <p class="sip-section-heading">Annual SIP step-up</p>
-    <label class="sip-toggle-row"><span>Increase the SIP every year</span><input type="checkbox" id="stepup-enabled" checked></label>
+    <label class="sip-toggle-row"><span>Increase the SIP every year</span><input type="checkbox" id="stepup-enabled" ${initial.stepupEnabled!=="false"?"checked":""}></label>
     <label class="result-field" id="stepup-field"><span>Yearly increase (%)</span><input type="number" id="stepup" name="stepup" min="0" max="100" step="1" required></label>
     <p class="sip-section-heading">Lump sum and inflation</p>
     <label class="result-field"><span>Lump sum at the start (optional) (₹)</span><input type="number" id="lumpsum" name="lumpsum" min="0" step="1000" required></label>
@@ -102,7 +102,7 @@ else{
    set("results-disclaimer","This estimate assumes a fixed rate and equal monthly repayments. It excludes processing fees, insurance, taxes and lender-specific charges.");
   }
   renderChart(series,labels);
-  const next=new URLSearchParams({type,...Object.fromEntries(Object.entries(v).map(([k,n])=>[k,String(n)]))});
+  const next=new URLSearchParams({type,...Object.fromEntries(Object.entries(v).map(([k,n])=>[k,String(n)])),...(type==="sip"?{stepupEnabled:String(document.getElementById("stepup-enabled").checked),stepup:String(document.getElementById("stepup").value)}:{})});
   history.replaceState(null,"",`calculator-results.html?${next.toString()}`);
  };
  form.addEventListener("submit",event=>{event.preventDefault();calculate();});
