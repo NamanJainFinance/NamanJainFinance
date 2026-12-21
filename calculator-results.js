@@ -1,0 +1,71 @@
+const params=new URLSearchParams(window.location.search);
+const type=params.get("type");
+const number=key=>Number(params.get(key));
+const money=value=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(value);
+const fmt=value=>new Intl.NumberFormat("en-IN",{maximumFractionDigits:2}).format(value);
+const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+const metric=(label,value)=>`<div class="metric"><span>${label}</span><strong>${value}</strong></div>`;
+const assumption=(label,value)=>`<div class="assumption-row"><span>${label}</span><strong>${value}</strong></div>`;
+const renderChart=(series,labels)=>{
+  const w=760,h=260,left=58,right=18,top=18,bottom=38,plotW=w-left-right,plotH=h-top-bottom;
+  const max=Math.max(1,...series.flatMap(s=>s.values))*1.08;
+  const x=i=>left+(i/(Math.max(1,labels.length-1)))*plotW;
+  const y=v=>top+plotH-(v/max)*plotH;
+  const colors=["#4b8767","#b2c8b8","#7898a2"];
+  let grid="";
+  for(let i=0;i<=4;i++){const yy=top+(plotH/4)*i;grid+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#e9eee9" stroke-width="1"/><text x="${left-9}" y="${yy+4}" text-anchor="end" font-size="10" fill="#8a968e">${money(max*(1-i/4)).replace("₹","₹")}</text>`;}
+  const lines=series.map((s,i)=>{const pts=s.values.map((v,j)=>`${x(j)},${y(v)}`).join(" ");return `<polyline points="${pts}" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x(s.values.length-1)}" cy="${y(s.values[s.values.length-1])}" r="4" fill="${colors[i]}"/>`;}).join("");
+  const ticks=labels.map((l,i)=>`<text x="${x(i)}" y="${h-10}" text-anchor="middle" font-size="10" fill="#849087">${l}</text>`).join("");
+  document.getElementById("results-chart").innerHTML=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${grid}${lines}${ticks}</svg>`;
+  document.getElementById("chart-legend").innerHTML=series.map((s,i)=>`<span class="legend-item"><i class="legend-dot" style="background:${colors[i]}"></i>${s.name}</span>`).join("");
+};
+const invalid=()=>{document.querySelector(".results-page").innerHTML='<a class="back-link" href="index.html#toolkit">← Back to Finance Toolkit</a><h1>Calculation details unavailable</h1><p class="results-lede">Please return to the Finance Toolkit and enter your values again.</p>';};
+document.getElementById("year").textContent=new Date().getFullYear();
+if(type==="sip"){
+ const p=number("monthly"),rate=number("rate"),years=number("years");
+ if(!(p>0)||!(rate>=0)||!(years>0)||![p,rate,years].every(Number.isFinite))invalid();
+ else{
+  const n=Math.round(years*12),r=Math.pow(1+rate/100,1/12)-1;
+  const corpus=r===0?p*n:p*((Math.pow(1+r,n)-1)/r)*(1+r),invested=p*n,gain=corpus-invested;
+  set("result-kicker","FINANCE TOOLKIT / SIP CALCULATOR");set("result-title","Your SIP projection");set("result-lede","A long-term illustration of how regular monthly investments may grow.");set("primary-label","TOTAL CORPUS");set("primary-value",money(corpus));set("primary-subtitle","Projected value at the end of your investment period");
+  document.getElementById("result-metrics").innerHTML=metric("TOTAL INVESTED",money(invested))+metric("ESTIMATED RETURNS",money(gain))+metric("MONTHLY SIP",money(p))+metric("ASSUMED ANNUAL RETURN",fmt(rate)+"%");
+  set("chart-title","Your corpus over time");
+  const labels=[],investedValues=[],corpusValues=[];
+  for(let year=0;year<=Math.ceil(years);year++){const t=Math.min(year,years),months=Math.round(t*12);labels.push(year===0?"Start":fmt(t)+"y");investedValues.push(p*months);corpusValues.push(r===0?p*months:p*((Math.pow(1+r,months)-1)/r)*(1+r));}
+  renderChart([{name:"Amount invested",values:investedValues},{name:"Projected corpus",values:corpusValues}],labels);
+  set("insight-title","Consistency builds the corpus");
+  set("insight-copy",`At your assumed ${fmt(rate)}% annual return, the projected total corpus is ${money(corpus)}. You would contribute ${money(invested)} yourself, with an estimated ${money(gain)} arising from compounding. This is a mathematical illustration, not a promised return; market-linked SIP outcomes can be higher or lower.`);
+  document.getElementById("assumptions-list").innerHTML=assumption("Monthly investment",money(p))+assumption("Expected annual return",fmt(rate)+"%")+assumption("Investment period",fmt(years)+" years")+assumption("Contribution timing","Beginning of each month")+assumption("Rate convention","Effective monthly rate");
+  set("results-disclaimer","SIP projections are illustrative and assume a constant return. Mutual fund returns are market-linked and not guaranteed.");
+ }
+}else if(type==="cagr"){
+ const start=number("start"),end=number("end"),years=number("years");
+ if(!(start>0)||!(end>0)||!(years>0)||![start,end,years].every(Number.isFinite))invalid();
+ else{
+  const rate=(Math.pow(end/start,1/years)-1)*100;
+  set("result-kicker","FINANCE TOOLKIT / CAGR CALCULATOR");set("result-title","Your annualised growth");set("result-lede","The compounded annual rate that connects your beginning value to your ending value.");set("primary-label","COMPOUND ANNUAL GROWTH RATE");set("primary-value",fmt(rate)+"%");set("primary-subtitle","Annualised growth over the selected period");
+  document.getElementById("result-metrics").innerHTML=metric("BEGINNING VALUE",money(start))+metric("ENDING VALUE",money(end))+metric("ABSOLUTE CHANGE",money(end-start))+metric("PERIOD",fmt(years)+" years");
+  set("chart-title","Illustrative compound growth path");
+  const labels=[],values=[];for(let i=0;i<=Math.ceil(years);i++){const t=Math.min(i,years);labels.push(t===0?"Start":fmt(t)+"y");values.push(start*Math.pow(1+rate/100,t));}
+  values[values.length-1]=end;renderChart([{name:"Illustrative value",values}],labels);
+  set("insight-title","What the CAGR means");
+  set("insight-copy",`Your investment grew from ${money(start)} to ${money(end)} over ${fmt(years)} years. That is equivalent to a steady compounded growth rate of ${fmt(rate)}% per year. CAGR smooths the journey: it does not mean the value actually increased by the same percentage every year.`);
+  document.getElementById("assumptions-list").innerHTML=assumption("Beginning value",money(start))+assumption("Ending value",money(end))+assumption("Period",fmt(years)+" years")+assumption("Method","Compounded annual growth");
+  set("results-disclaimer","CAGR is a historical or assumed annualised measure. It does not show interim volatility or predict future performance.");
+ }
+}else if(type==="emi"){
+ const principal=number("principal"),rate=number("rate"),years=number("years");
+ if(!(principal>0)||!(rate>=0)||!(years>0)||![principal,rate,years].every(Number.isFinite))invalid();
+ else{
+  const n=Math.round(years*12),r=rate/1200,emi=r===0?principal/n:principal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1),total=emi*n,interest=total-principal;
+  set("result-kicker","FINANCE TOOLKIT / LOAN & EMI CALCULATOR");set("result-title","Your loan repayment breakdown");set("result-lede","A view of the monthly instalment and the total cost of borrowing.");set("primary-label","MONTHLY EMI");set("primary-value",money(emi));set("primary-subtitle","Equal monthly repayment over the selected tenure");
+  document.getElementById("result-metrics").innerHTML=metric("LOAN PRINCIPAL",money(principal))+metric("TOTAL REPAYMENT",money(total))+metric("TOTAL INTEREST",money(interest))+metric("NUMBER OF EMIs",fmt(n));
+  set("chart-title","Outstanding loan balance over time");
+  const labels=[],balanceValues=[];for(let year=0;year<=Math.ceil(years);year++){const t=Math.min(year,years),months=Math.round(t*12),bal=r===0?Math.max(0,principal-emi*months):Math.max(0,principal*Math.pow(1+r,months)-emi*(Math.pow(1+r,months)-1)/r);labels.push(year===0?"Start":fmt(t)+"y");balanceValues.push(bal);}
+  balanceValues[balanceValues.length-1]=0;renderChart([{name:"Outstanding balance",values:balanceValues}],labels);
+  set("insight-title","How much does borrowing cost?");
+  set("insight-copy",`At a fixed ${fmt(rate)}% annual interest rate, your estimated EMI is ${money(emi)}. Across ${n} monthly payments, you would repay ${money(total)}, including ${money(interest)} in interest. Actual lender quotations may differ due to fees, rate changes, rounding and loan-specific terms.`);
+  document.getElementById("assumptions-list").innerHTML=assumption("Loan amount",money(principal))+assumption("Annual interest rate",fmt(rate)+"%")+assumption("Tenure",fmt(years)+" years")+assumption("Interest method","Monthly reducing balance")+assumption("Repayment frequency","Monthly");
+  set("results-disclaimer","This estimate assumes a fixed rate and equal monthly repayments. It excludes processing fees, insurance, taxes and lender-specific charges.");
+ }
+}else invalid();
