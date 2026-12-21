@@ -23,9 +23,14 @@
     <h1 id="result-title">Your results</h1>
     <p class="results-lede" id="result-lede">A breakdown based on the assumptions you entered.</p>
     <section class="results-hero" aria-live="polite">
-      <div><p class="result-label" id="primary-label">TOTAL CORPUS</p><div class="primary-value" id="primary-value">—</div><p class="result-subtitle" id="primary-subtitle"></p></div>
-      <div class="result-metrics" id="result-metrics"></div>
+      <div class="hero-total"><p class="result-label" id="primary-label">TOTAL CORPUS</p><div class="primary-value" id="primary-value">—</div><p class="result-subtitle" id="primary-subtitle"></p></div>
+      <form class="result-inputs" id="result-inputs">
+        <p class="result-label">EDIT YOUR ASSUMPTIONS</p>
+        <div class="input-grid" id="input-grid"></div>
+        <button class="update-projection" type="submit">Update projection <span>↗</span></button>
+      </form>
     </section>
+    <section class="result-metrics output-metrics" id="result-metrics" aria-live="polite"></section>
     <section class="results-chart-card">
       <div class="chart-heading"><div><p class="eyebrow">PROJECTION</p><h2 id="chart-title">Growth over time</h2></div><span class="chart-note">Illustrative, not guaranteed</span></div>
       <div id="results-chart" class="results-chart" role="img" aria-label="Calculation projection chart"></div>
@@ -44,7 +49,7 @@
       </article>
     </section>
     <p class="results-disclaimer" id="results-disclaimer">For educational and informational purposes only. Projections are based on the assumptions entered and are not guaranteed.</p>
-    <a class="button button-dark recalculate-button" href="index.html#toolkit">Try another calculation <span>↗</span></a>
+    <a class="button button-outline recalculate-button" href="index.html#toolkit">Try another calculator <span>↗</span></a>
   </main>
   <footer class="site-footer section-wrap"><a class="brand footer-brand" href="index.html#home"><span class="brand-mark">NJ</span><span>NAMAN JAIN<span class="brand-sub">INDEPENDENT RESEARCH</span></span></a><p>Independent research for educational and informational purposes only. Not investment advice.</p><span class="copyright">© <span id="year"></span> NAMAN JAIN</span></footer>
   <script src="calculator-results.js"></script>
