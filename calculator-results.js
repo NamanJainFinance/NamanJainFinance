@@ -75,7 +75,7 @@ else{
    document.getElementById("assumptions-list").innerHTML=assumption("Starting monthly SIP",money(p))+assumption("Expected annual return",fmt(rate)+"%")+assumption("Investment period",fmt(years)+" years")+assumption("Annual SIP step-up",enabled?fmt(step)+"%":"Disabled")+assumption("Initial lump sum",money(lump))+assumption("Inflation",fmt(inflation)+"%")+assumption("Contribution timing","Beginning of each month");
    document.getElementById("yearly-table-wrap").innerHTML=`<details class="yearly-table-details"><summary>Year-by-year table</summary><div class="yearly-table-scroll"><table class="yearly-table"><thead><tr><th>Year</th><th>Monthly SIP</th><th>Total invested</th><th>Estimated returns</th><th>Corpus value</th></tr></thead><tbody>${result.rows.slice(1).map(row=>`<tr><td>${row.year}</td><td>${money(row.monthlySip)}</td><td>${money(row.invested)}</td><td>${money(row.returns)}</td><td>${money(row.corpus)}</td></tr>`).join("")}</tbody></table></div></details>`;
    set("results-disclaimer","This projection assumes a constant annualised return, monthly contributions made at the beginning of each month and an annual step-up at each investment anniversary. Actual market-linked returns will vary and are not guaranteed.");
-  }lse if(type==="cagr"){
+  }else if(type==="cagr"){
    const start=v.start,end=v.end,rate=(Math.pow(end/start,1/years)-1)*100;
    set("primary-label","COMPOUND ANNUAL GROWTH RATE");set("primary-value",fmt(rate)+"%");set("primary-subtitle","Annualised growth over the selected period");
    document.getElementById("result-metrics").innerHTML=metric("BEGINNING VALUE",money(start))+metric("ENDING VALUE",money(end))+metric("ABSOLUTE CHANGE",money(end-start))+metric("PERIOD",fmt(years)+" years");
