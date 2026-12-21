@@ -37,7 +37,7 @@ const inputGrid=document.getElementById("input-grid");
 const paramsForType={
  sip:[["monthly","Monthly SIP (₹)",initial.monthly||5000,"1","1"],["rate","Expected annual return (%)",initial.rate??12,"0.1","0"],["years","Investment period (years)",initial.years||10,"1","1"]],
  cagr:[["start","Beginning value (₹)",initial.start||100000,"any","0.01"],["end","Ending value (₹)",initial.end||180000,"any","0.01"],["years","Period (years)",initial.years||5,"any","0.01"]],
- emi:[["principal","Loan amount (₹)",initial.principal||1000000,"1","1"],["rate","Annual interest rate (%)",initial.rate??9,"0.1","0"],["years","Loan tenure (years)",initial.years||5,"1","0.1"]]
+ emi:[["principal","Loan amount (₹)",initial.principal||1000000,"1","1"],["rate","Annual interest rate (%)",initial.rate??9,"any","0"],["years","Loan tenure (years)",initial.years||5,"1","1"]]
 };
 if(!paramsForType[type])invalid();
 else{
