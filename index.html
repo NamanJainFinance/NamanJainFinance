@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Naman Jain — independent equity research, financial modelling and investment analysis.">
+  <meta name="theme-color" content="#f7f8f6">
+  <title>Naman Jain | Independent Equity Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Naman Jain home">
+      <span class="brand-mark">NJ</span>
+      <span>NAMAN JAIN<span class="brand-sub">INDEPENDENT RESEARCH</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="nav">
+      <a href="#research">Research</a>
+      <a href="#writing">Writing</a>
+      <a href="#toolkit">Finance Toolkit</a>
+      <a href="#about">About</a>
+      <a class="nav-contact" href="#contact">Get in touch <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> FINANCE PROFESSIONAL · RESEARCH & ANALYSIS</div>
+        <h1>Hi, I'm <em>Naman Jain.</em></h1>
+        <p class="hero-intro">I’m a finance professional with experience in investment research, market research, financial analysis and regulatory risk assessment. I use this space to share my research, financial models and thinking on businesses and markets.</p>
+        <div class="hero-credentials">
+          <span>CFA Level II passed</span><span>NISM Series XV certified</span><span>B.Com · University of Delhi</span>
+        </div>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#research">Explore my research <span>↘</span></a>
+          <a class="text-link" href="#about">About me <span>↗</span></a>
+        </div>
+      </div>
+      <div class="hero-profile">
+        <div class="portrait-frame"><img src="assets/naman-jain-headshot.png" alt="Professional portrait of Naman Jain"></div>
+        <div class="profile-caption">
+          <strong>Naman Jain</strong><span>Finance · Research · Analysis</span>
+          <p class="profile-experience">Experience across ESG and investment research at Auquan, business and product research at Blazpay, and equity research internship work.</p>
+        </div>
+        <div class="profile-index">INDEPENDENT RESEARCH PORTFOLIO / 2026</div>
+      </div>
+      <div class="hero-index">01 — PERSONAL RESEARCH PORTFOLIO</div>
+    </section>
+
+    <section class="ticker" aria-label="Areas of focus">
+      <div class="ticker-inner">
+        <span>BUSINESS ANALYSIS</span><b>✳</b><span>FINANCIAL MODELLING</span><b>✳</b><span>VALUATION</span><b>✳</b><span>INDUSTRY RESEARCH</span><b>✳</b><span>INVESTMENT THINKING</span>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="research">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / SELECTED WORK</p><h2>Research & analysis</h2></div>
+        <p class="section-note">Independent company research, with supporting reports, financial analysis and valuation work organised within each project.</p>
+      </div>
+      <div id="project-list" class="project-list" aria-live="polite"></div>
+      <p class="project-footnote">Projects are added as the research and supporting analysis are completed. Published materials will include clear dates, sources and relevant downloadable files.</p>
+    </section>
+
+
+
+    <section class="content-section section-wrap" id="writing">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / IDEAS & EXPLAINERS</p><h2>Writing & market notes</h2></div>
+        <p class="section-note">Short-form commentary on businesses, markets and economic developments is published separately.</p>
+      </div>
+      <div class="writing-destinations">
+        <article class="writing-panel">
+          <div class="writing-symbol">S</div>
+          <div><p class="eyebrow">SUBSTACK · MARKET NOTES</p><h3>Daily market bites and explainers.</h3><p>Short, accessible breakdowns of important market developments, company news and financial concepts. Substack will host the regular publishing stream.</p></div>
+          <a class="button button-outline" href="https://substack.com" target="_blank" rel="noopener">Visit Substack <span>↗</span></a>
+        </article>
+        <article class="writing-panel tickertape-panel">
+          <div class="writing-symbol">T</div>
+          <div><p class="eyebrow">TICKERTAPE · PUBLISHED ARTICLE</p><h3>Contrarian Investing.</h3><p>An article exploring contrarian investing, published on Tickertape. This is an example of my earlier writing and investment commentary.</p></div>
+          <span class="published-label">PUBLISHED WORK</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="toolkit-section" id="toolkit">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">04 / PRACTICAL RESOURCES</p><h2>Finance toolkit</h2></div>
+          <p class="section-note">A growing collection of simple calculators and explainers designed to make financial concepts easier to understand.</p>
+        </div>
+        <div class="toolkit-grid calculator-grid">
+          <article class="toolkit-card calculator-card">
+            <div class="toolkit-icon">SIP</div><h3>SIP calculator</h3>
+            <p>Estimate the future value of regular monthly investments.</p>
+            <label>Monthly investment (₹)<input id="sip-monthly" type="number" min="1" step="1" value="5000"></label>
+            <label>Expected annual return (%)<input id="sip-rate" type="number" min="0" max="100" step="0.1" value="12"></label>
+            <label>Investment period (years)<input id="sip-years" type="number" min="1" max="60" step="1" value="10"></label>
+            <button class="calc-button" id="sip-calculate" type="button">Calculate corpus</button>
+            <div class="calc-result" id="sip-result" aria-live="polite">Estimated value will appear here.</div>
+            <small>Assumes contributions at the end of each month and a constant monthly-compounded return.</small>
+          </article>
+          <article class="toolkit-card calculator-card">
+            <div class="toolkit-icon">CAGR</div><h3>CAGR calculator</h3>
+            <p>Calculate the annualised growth rate between two values.</p>
+            <label>Beginning value (₹)<input id="cagr-start" type="number" min="0.01" step="any" value="100000"></label>
+            <label>Ending value (₹)<input id="cagr-end" type="number" min="0" step="any" value="180000"></label>
+            <label>Period (years)<input id="cagr-years" type="number" min="0.01" step="any" value="5"></label>
+            <button class="calc-button" id="cagr-calculate" type="button">Calculate CAGR</button>
+            <div class="calc-result" id="cagr-result" aria-live="polite">Annualised growth rate will appear here.</div>
+            <small>CAGR smooths the growth path; it does not describe year-to-year volatility.</small>
+          </article>
+          <article class="toolkit-card calculator-card">
+            <div class="toolkit-icon">EMI</div><h3>Loan & EMI calculator</h3>
+            <p>Estimate monthly instalments and total borrowing cost.</p>
+            <label>Loan amount (₹)<input id="emi-principal" type="number" min="1" step="1" value="1000000"></label>
+            <label>Annual interest rate (%)<input id="emi-rate" type="number" min="0" max="100" step="0.1" value="9"></label>
+            <label>Loan tenure (years)<input id="emi-years" type="number" min="1" max="40" step="1" value="5"></label>
+            <button class="calc-button" id="emi-calculate" type="button">Calculate EMI</button>
+            <div class="calc-result" id="emi-result" aria-live="polite">Monthly EMI will appear here.</div>
+            <small>Assumes a fixed interest rate and equal monthly repayments.</small>
+          </article>
+          <article class="toolkit-card concept-card">
+            <div class="toolkit-icon">101</div><h3>Finance concepts</h3>
+            <p>Plain-English explainers covering financial statements, valuation, markets and investing terminology.</p>
+            <span>COMING SOON</span>
+          </article>
+        </div>
+        <p class="toolkit-disclaimer">Calculators will use user-entered assumptions and are for educational purposes. Outputs will not represent guaranteed investment returns or personalised financial advice.</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="section-wrap about-grid">
+        <div><p class="eyebrow">05 / ABOUT</p><h2>Finance professional. Curious about businesses and how they create value.</h2></div>
+        <div class="about-copy">
+          <p>I am a finance professional with experience spanning investment research, market research, financial analysis and regulatory risk assessment. My work has involved analysing businesses, assessing risks, understanding competitive positioning and translating complex information into structured research for decision-making.</p>
+          <p>At <strong>Auquan</strong>, I work as an ESG Research Analyst, conducting company controversy tracking and regulatory risk profiling for global investment clients. I analyse company, controversy and regulatory information, identify potentially material risks and help produce structured research outputs and client-facing deliverables.</p>
+          <p>Previously, at <strong>Blazpay</strong>, an AI-powered fintech startup, I worked on market, product and business research, including competitor analysis, platform research and financial modelling support. Earlier, as an <strong>Equity Research Intern</strong>, I conducted company and industry research, analysed business fundamentals and prepared financial models and equity research summaries.</p>
+          <p>Alongside my professional experience, I have passed the <strong>CFA Level II examination</strong> and hold the <strong>NISM-Series-XV Research Analyst certification</strong>. I graduated with a B.Com from Shyam Lal College, University of Delhi.</p>
+          <p>This website is a record of my ongoing work: company research, financial modelling, valuation and explainers on businesses and markets. I aim to make the reasoning, assumptions and evidence behind each project clear and accessible.</p>
+          <div class="credentials">
+            <div><span>EDUCATION</span><strong>B.Com · Shyam Lal College, University of Delhi</strong></div>
+            <div><span>QUALIFICATION</span><strong>CFA Level II passed</strong></div>
+            <div><span>CERTIFICATION</span><strong>NISM-Series-XV · Research Analyst</strong></div>
+            <div><span>EXPERIENCE</span><strong>Auquan · Blazpay · Equity Research</strong></div>
+          </div>
+          <a class="text-link" href="https://www.linkedin.com/in/namanjain8551" target="_blank" rel="noopener">Connect on LinkedIn <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div><p class="eyebrow">06 / CONTACT</p><h2>Let's connect.</h2><p class="contact-copy">For conversations about research, finance opportunities or collaboration.</p></div>
+      <div class="contact-links"><a href="mailto:namanjain8551@gmail.com">namanjain8551@gmail.com <span>↗</span></a><a href="https://www.linkedin.com/in/namanjain8551" target="_blank" rel="noopener">LinkedIn <span>↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">NJ</span><span>NAMAN JAIN<span class="brand-sub">INDEPENDENT RESEARCH</span></span></a>
+    <p>Independent research for educational and informational purposes only. Not investment advice or a recommendation to buy or sell any security.</p>
+    <span class="copyright">© <span id="year"></span> NAMAN JAIN</span>
+  </footer>
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

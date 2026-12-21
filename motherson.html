@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Samvardhana Motherson International Ltd. independent research project by Naman Jain.">
+  <title>Samvardhana Motherson | Naman Jain Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">NJ</span><span>NAMAN JAIN<span class="brand-sub">INDEPENDENT RESEARCH</span></span></a>
+  <nav class="nav project-nav"><a href="index.html#research">All research</a><a href="index.html#toolkit">Finance Toolkit</a><a href="index.html#about">About</a></nav>
+</header>
+<main class="project-detail section-wrap">
+  <a class="back-link" href="index.html#research">← Back to research & analysis</a>
+  <p class="eyebrow">COMPANY STUDY / 001 · AUTO COMPONENTS</p>
+  <h1>Samvardhana Motherson International Ltd.</h1>
+  <p class="project-lede">Independent research into Motherson’s business model, global operating footprint, acquisition-led growth, financial performance and investment characteristics.</p>
+  <div class="detail-meta"><span>Research materials</span><span>Financial model: in development</span></div>
+  <div class="project-tabs" role="tablist" aria-label="Motherson research materials">
+    <button class="project-tab active" role="tab" aria-selected="true" data-tab="overview">Project overview</button>
+    <button class="project-tab" role="tab" aria-selected="false" data-tab="onepager">One-pager</button>
+    <button class="project-tab" role="tab" aria-selected="false" data-tab="report">Research report</button>
+  </div>
+  <section class="project-tab-panel active" id="tab-overview" role="tabpanel">
+    <div class="overview-grid">
+      <article><p class="eyebrow">THE RESEARCH</p><h2>Understanding the business behind the numbers.</h2><p>The project examines Motherson’s diversified automotive-components operations, customer and geographic exposure, segment economics, acquisition strategy, capital allocation and financial performance.</p><p>The existing materials provide the business and research foundation. The next stage is to build a linked financial model, test key operating assumptions and develop a valuation framework.</p></article>
+      <aside class="project-status-card"><span class="status status-progress">In progress</span><h3>Project components</h3><ul><li>Company one-pager — available</li><li>Research report — available</li><li>Financial model — in development</li><li>Valuation and sensitivities — planned</li></ul></aside>
+    </div>
+  </section>
+  <section class="project-tab-panel" id="tab-onepager" role="tabpanel" hidden>
+    <div class="document-panel"><div class="document-icon">PDF</div><div><h2>Samvardhana Motherson — One-Pager</h2><p>Quick-reference company profile and summary of the business.</p><a class="button button-dark" href="assets/motherson-one-pager.pdf" target="_blank" rel="noopener">Open one-pager ↗</a> <a class="text-link" href="assets/motherson-one-pager.pdf" download>Download PDF ↓</a></div></div>
+    <iframe class="pdf-preview" src="assets/motherson-one-pager.pdf" title="Samvardhana Motherson one-pager PDF preview"></iframe>
+  </section>
+  <section class="project-tab-panel" id="tab-report" role="tabpanel" hidden>
+    <div class="document-panel"><div class="document-icon">PDF</div><div><h2>Samvardhana Motherson — Research Report</h2><p>Full research report covering the company, industry, financials, risks and investment thesis.</p><a class="button button-dark" href="assets/motherson-research-report.pdf" target="_blank" rel="noopener">Open research report ↗</a> <a class="text-link" href="assets/motherson-research-report.pdf" download>Download PDF ↓</a></div></div>
+    <iframe class="pdf-preview" src="assets/motherson-research-report.pdf" title="Samvardhana Motherson research report PDF preview"></iframe>
+  </section>
+  <p class="detail-disclaimer">This material is independent research for educational and informational purposes only. It is not investment advice or a recommendation to buy or sell any security.</p>
+</main>
+<footer class="site-footer section-wrap"><a class="brand footer-brand" href="index.html"><span class="brand-mark">NJ</span><span>NAMAN JAIN<span class="brand-sub">INDEPENDENT RESEARCH</span></span></a><p>Independent research for educational and informational purposes only.</p><span class="copyright">© 2026 NAMAN JAIN</span></footer>
+<script>
+document.querySelectorAll(".project-tab").forEach(button => button.addEventListener("click", () => {
+  document.querySelectorAll(".project-tab").forEach(tab => { tab.classList.remove("active"); tab.setAttribute("aria-selected","false"); });
+  document.querySelectorAll(".project-tab-panel").forEach(panel => { panel.classList.remove("active"); panel.hidden = true; });
+  button.classList.add("active"); button.setAttribute("aria-selected","true");
+  const panel = document.getElementById("tab-" + button.dataset.tab); panel.hidden = false; panel.classList.add("active");
+}));
+</script>
+</body></html>
