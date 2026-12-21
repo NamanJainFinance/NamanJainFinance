@@ -17,3 +17,26 @@
 .output-metrics .metric span{color:#78877d}
 .output-metrics .metric strong{color:#263b30}
 @media(max-width:700px){.results-hero{grid-template-columns:1fr}.output-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.result-inputs{padding:15px}.input-grid{grid-template-columns:1fr 1fr}}
+
+.sip-control{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0 0 13px;border-bottom:1px solid rgba(255,255,255,.15)}
+.sip-control-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sip-control-head label,.sip-control-head span{font-size:11px;font-weight:600;color:#f3f7f2}
+.sip-control-head strong{font:700 12px Manrope,sans-serif;color:#f3f7f2;white-space:nowrap}
+.sip-range{width:100%;accent-color:#a9c9b5;cursor:pointer}
+.sip-control input[type=number]{width:100%;border:1px solid rgba(255,255,255,.35);background:#fff;border-radius:2px;padding:9px 10px;color:#193e35;font:500 12px "DM Sans",sans-serif}
+.sip-toggle-control{padding-top:2px}
+.sip-switch{position:relative;display:inline-block;width:42px;height:23px;flex:none}
+.sip-switch input{opacity:0;width:0;height:0}
+.sip-switch span{position:absolute;inset:0;background:#718077;border-radius:20px;cursor:pointer;transition:.2s}
+.sip-switch span:before{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sip-switch input:checked+span{background:#a9c9b5}
+.sip-switch input:checked+span:before{transform:translateX(19px)}
+#stepup-options[hidden]{display:none}
+.yearly-table-details{margin-top:18px;border:1px solid #e0e6e0;padding:15px 18px;background:#fff}
+.yearly-table-details summary{cursor:pointer;font:600 12px Manrope,sans-serif;color:#263b30}
+.yearly-table-scroll{overflow-x:auto;margin-top:14px}
+.yearly-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:10px}
+.yearly-table th,.yearly-table td{text-align:right;padding:10px;border-bottom:1px solid #edf0ed;color:#627168}
+.yearly-table th:first-child,.yearly-table td:first-child{text-align:left}
+.yearly-table th{font-weight:700;color:#263b30}
+@media(max-width:700px){.sip-control-head label,.sip-control-head span{font-size:10px}.yearly-table-details{padding:13px}}
