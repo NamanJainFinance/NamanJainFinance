@@ -85,3 +85,13 @@
 .writing-destinations .writing-panel p:not(.eyebrow){max-width:460px}
 .published-label{font-size:8px;letter-spacing:.14em;color:#557762;border:1px solid #d6e1d7;padding:9px 11px;margin-top:auto}
 @media(max-width:760px){.writing-destinations{grid-template-columns:1fr}}
+
+/* Compact editable FIRE inputs on the Finance Toolkit card */
+.fire-quick-form{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;width:100%;margin-top:4px}
+.fire-quick-form label{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:9px;color:#66756b}
+.fire-quick-form input{width:100%;min-width:0;border:1px solid #d7e0d8;background:#fff;padding:9px 10px;font:12px "DM Sans",sans-serif;color:#24372d;border-radius:2px;outline-color:#6c9580}
+.fire-quick-form button{grid-column:1/-1;width:100%;margin-top:2px}
+.fire-toolkit-card{gap:10px}
+.fire-toolkit-card small{margin-top:2px}
+@media(max-width:760px){.fire-quick-form{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.fire-quick-form{grid-template-columns:1fr}}
