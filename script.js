@@ -12,7 +12,21 @@ if (toggle && nav) {
 }
 
 const inr = value => new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR",maximumFractionDigits:0}).format(value);
-const val = id => Number(document.getElementById(id)?.value);
+const parseNumeric = value => Number(String(value ?? "").replace(/,/g,""));
+const val = id => parseNumeric(document.getElementById(id)?.value);
+const formatIndianInput = value => {
+  const raw=String(value).replace(/,/g,"").replace(/[^0-9.]/g,"");
+  if(!raw) return "";
+  const parts=raw.split(".");
+  const whole=parts.shift();
+  const grouped=whole ? Number(whole).toLocaleString("en-IN",{maximumFractionDigits:0}) : "";
+  return parts.length ? grouped+"."+parts.join("") : grouped;
+};
+document.querySelectorAll("#sip-monthly,#cagr-start,#cagr-end,#emi-principal").forEach(input=>{
+  input.type="text";input.inputMode="decimal";
+  input.value=formatIndianInput(input.value);
+  input.addEventListener("input",()=>{const formatted=formatIndianInput(input.value);input.value=formatted;});
+});
 const showError = (id, message) => { const el=document.getElementById(id); if(el) el.textContent=message; };
 
 const openCalculatorResults = (type, values) => {
