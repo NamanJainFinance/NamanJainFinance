@@ -103,7 +103,7 @@
             <label>Investment period (years)<input id="sip-years" type="number" min="1" max="60" step="1" value="10"></label>
             <button class="calc-button" id="sip-calculate" type="button">Calculate corpus</button>
             <div class="calc-result" id="sip-result" aria-live="polite">Estimated value will appear here.</div>
-            <small>Assumes contributions at the end of each month and a constant monthly-compounded return.</small>
+            <small>Uses an effective monthly rate derived from the annual return and assumes each SIP instalment is invested at the beginning of the month. Actual market returns vary.</small>
           </article>
           <article class="toolkit-card calculator-card">
             <div class="toolkit-icon">CAGR</div><h3>CAGR calculator</h3>
@@ -123,7 +123,7 @@
             <label>Loan tenure (years)<input id="emi-years" type="number" min="1" max="40" step="1" value="5"></label>
             <button class="calc-button" id="emi-calculate" type="button">Calculate EMI</button>
             <div class="calc-result" id="emi-result" aria-live="polite">Monthly EMI will appear here.</div>
-            <small>Assumes a fixed interest rate and equal monthly repayments.</small>
+            <small>Assumes a fixed annual rate, monthly reducing-balance interest (annual rate ÷ 12), and equal end-of-month repayments. Fees and lender-specific terms are excluded.</small>
           </article>
           <article class="toolkit-card concept-card">
             <div class="toolkit-icon">101</div><h3>Finance concepts</h3>
