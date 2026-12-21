@@ -61,7 +61,7 @@ else{
   const stepupToggle=document.getElementById("stepup-enabled");
   const syncStepup=enabled=>{document.getElementById("stepup").disabled=!enabled;document.getElementById("stepup-field").classList.toggle("is-disabled",!enabled);};
   syncStepup(stepupToggle.checked);
-  stepupToggle.addEventListener("change",event=>syncStepup(event.target.checked));
+  stepupToggle.addEventListener("change",event=>{syncStepup(event.target.checked);calculate();});
  }else{inputGrid.innerHTML=paramsForType[type].map(([key,label,value,step,min])=>field(key,label,value,step,min)).join("");inputGrid.querySelectorAll(".money-input").forEach(input=>input.addEventListener("input",()=>{input.value=formatIndianInput(input.value);}));}
  const calculate=()=>{
   const values=Object.fromEntries(new FormData(form).entries());
