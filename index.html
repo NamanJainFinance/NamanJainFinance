@@ -98,45 +98,26 @@
           <article class="toolkit-card calculator-card">
             <div class="toolkit-icon">SIP</div><h3>SIP calculator</h3>
             <p>Estimate the future value of regular monthly investments.</p>
-            <label>Monthly investment (₹)<input id="sip-monthly" type="text" inputmode="decimal" min="1" step="1" value="5000"></label>
-            <label>Expected annual return (%)<input id="sip-rate" type="number" min="0" max="100" step="0.1" value="12"></label>
-            <label>Investment period (years)<input id="sip-years" type="number" min="1" max="60" step="1" value="10"></label>
-            <button class="calc-button" id="sip-calculate" type="button">Calculate corpus</button>
-            <div class="calc-result" id="sip-result" aria-live="polite">Estimated value will appear here.</div>
-            <small>Uses an effective monthly rate derived from the annual return and assumes each SIP instalment is invested at the beginning of the month. Actual market returns vary.</small>
+            <a class="calc-button" href="calculator-results.html?type=sip" style="display:block;text-align:center;text-decoration:none">Open SIP calculator ↗</a>
+            <small>Enter a monthly investment, expected return and investment period to estimate your future corpus.</small>
           </article>
           <article class="toolkit-card calculator-card">
             <div class="toolkit-icon">CAGR</div><h3>CAGR calculator</h3>
             <p>Calculate the annualised growth rate between two values.</p>
-            <label>Beginning value (₹)<input id="cagr-start" type="text" inputmode="decimal" min="0.01" step="any" value="100000"></label>
-            <label>Ending value (₹)<input id="cagr-end" type="text" inputmode="decimal" min="0" step="any" value="180000"></label>
-            <label>Period (years)<input id="cagr-years" type="number" min="0.01" step="any" value="5"></label>
-            <button class="calc-button" id="cagr-calculate" type="button">Calculate CAGR</button>
-            <div class="calc-result" id="cagr-result" aria-live="polite">Annualised growth rate will appear here.</div>
-            <small>CAGR smooths the growth path; it does not describe year-to-year volatility.</small>
+            <a class="calc-button" href="calculator-results.html?type=cagr" style="display:block;text-align:center;text-decoration:none">Open CAGR calculator ↗</a>
+            <small>Enter beginning value, ending value and holding period to calculate annualised growth.</small>
           </article>
           <article class="toolkit-card calculator-card">
             <div class="toolkit-icon">EMI</div><h3>Loan & EMI calculator</h3>
             <p>Estimate monthly instalments and total borrowing cost.</p>
-            <label>Loan amount (₹)<input id="emi-principal" type="text" inputmode="decimal" min="1" step="1" value="1000000"></label>
-            <label>Annual interest rate (%)<input id="emi-rate" type="number" min="0" max="100" step="0.1" value="9"></label>
-            <label>Loan tenure (years)<input id="emi-years" type="number" min="1" max="40" step="1" value="5"></label>
-            <button class="calc-button" id="emi-calculate" type="button">Calculate EMI</button>
-            <div class="calc-result" id="emi-result" aria-live="polite">Monthly EMI will appear here.</div>
-            <small>Assumes a fixed annual rate, monthly reducing-balance interest (annual rate ÷ 12), and equal end-of-month repayments. Fees and lender-specific terms are excluded.</small>
+            <a class="calc-button" href="calculator-results.html?type=emi" style="display:block;text-align:center;text-decoration:none">Open EMI calculator ↗</a>
+            <small>Enter loan amount, interest rate and tenure to estimate monthly repayments and total borrowing cost.</small>
           </article>
           <article class="toolkit-card calculator-card fire-toolkit-card">
             <div class="toolkit-icon">FIRE</div><h3>FIRE & retirement planner</h3>
             <p>Estimate when your current investments could support retirement, test a target age and compare ways to close your savings gap.</p>
-            <form id="fire-quick-form" class="fire-quick-form">
-              <label>Current age<input id="fire-quick-age" type="number" min="18" max="75" value="30" required></label>
-              <label>Monthly expenses today (₹)<input id="fire-quick-expense" type="number" min="0" step="1000" value="45000" required></label>
-              <label>Existing investments (₹)<input id="fire-quick-current" type="number" min="0" step="1000" value="0" required></label>
-              <label>Monthly SIP (₹)<input id="fire-quick-sip" type="number" min="0" step="500" value="15000" required></label>
-              <label>Target retirement age<input id="fire-quick-target" type="number" min="19" max="85" value="60" required></label>
-              <button class="calc-button" type="submit">Open retirement planner ↗</button>
-            </form>
-            <small>These starting values carry into the full planner, where you can edit inflation, returns, step-up and withdrawal assumptions.</small>
+            <a class="calc-button" href="fire-calculator.html" style="display:block;text-align:center;text-decoration:none">Open retirement planner ↗</a>
+            <small>Enter your personal assumptions inside the planner to estimate your retirement timeline and savings requirements.</small>
           </article>
           <article class="toolkit-card concept-card">
             <div class="toolkit-icon">101</div><h3>Finance concepts</h3>
