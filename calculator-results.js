@@ -6,7 +6,17 @@ const fmt=value=>new Intl.NumberFormat("en-IN",{maximumFractionDigits:2}).format
 const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
 const metric=(label,value)=>`<div class="metric"><span>${label}</span><strong>${value}</strong></div>`;
 const assumption=(label,value)=>`<div class="assumption-row"><span>${label}</span><strong>${value}</strong></div>`;
-const field=(key,label,value,step="any",min="0")=>`<label class="result-field"><span>${label}</span><input type="number" name="${key}" value="${value}" min="${min}" step="${step}" required></label>`;
+const moneyKeys=new Set(["monthly","start","end","principal"]);
+const parseNumeric=value=>Number(String(value??"").replace(/,/g,""));
+const formatIndianInput=value=>{
+ const raw=String(value).replace(/,/g,"").replace(/[^0-9.]/g,"");if(!raw)return "";
+ const parts=raw.split("."),whole=parts.shift(),grouped=whole?Number(whole).toLocaleString("en-IN",{maximumFractionDigits:0}):"";
+ return parts.length?grouped+"."+parts.join(""):grouped;
+};
+const field=(key,label,value,step="any",min="0")=>{
+ const isMoney=moneyKeys.has(key),shown=isMoney?formatIndianInput(value):value;
+ return `<label class="result-field"><span>${label}</span><input type="${isMoney?"text":"number"}" ${isMoney?'inputmode="decimal" class="money-input"':""} name="${key}" value="${shown}" min="${min}" step="${step}" required></label>`;
+};
 const renderChart=(series,labels)=>{
   const w=760,h=260,left=82,right=18,top=18,bottom=38,plotW=w-left-right,plotH=h-top-bottom;
   const max=Math.max(1,...series.flatMap(s=>s.values))*1.08;
@@ -34,9 +44,10 @@ else{
  const labels={sip:["FINANCE TOOLKIT / SIP CALCULATOR","Your SIP projection","A long-term illustration of how regular monthly investments may grow."],cagr:["FINANCE TOOLKIT / CAGR CALCULATOR","Your annualised growth","The compounded annual rate that connects your beginning value to your ending value."],emi:["FINANCE TOOLKIT / LOAN & EMI CALCULATOR","Your loan repayment breakdown","A view of the monthly instalment and the total cost of borrowing."]}[type];
  set("result-kicker",labels[0]);set("result-title",labels[1]);set("result-lede",labels[2]);
  inputGrid.innerHTML=paramsForType[type].map(([key,label,value,step,min])=>field(key,label,value,step,min)).join("");
+ inputGrid.querySelectorAll(".money-input").forEach(input=>input.addEventListener("input",()=>{input.value=formatIndianInput(input.value);}));
  const calculate=()=>{
   const values=Object.fromEntries(new FormData(form).entries());
-  const v=Object.fromEntries(Object.entries(values).map(([k,n])=>[k,Number(n)]));
+  const v=Object.fromEntries(Object.entries(values).map(([k,n])=>[k,parseNumeric(n)]));
   if(Object.values(v).some(n=>!Number.isFinite(n))||Object.values(v).some(n=>n<0)||!v.years||v.years<=0||(type==="sip"&&v.monthly<=0)||(type==="cagr"&&(v.start<=0||v.end<=0))||(type==="emi"&&v.principal<=0)){
    form.reportValidity();return;
   }
