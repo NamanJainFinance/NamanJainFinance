@@ -40,3 +40,42 @@
 .yearly-table th:first-child,.yearly-table td:first-child{text-align:left}
 .yearly-table th{font-weight:700;color:#263b30}
 @media(max-width:700px){.sip-control-head label,.sip-control-head span{font-size:10px}.yearly-table-details{padding:13px}}
+
+
+/* SIP calculator: match the existing editable-field and line-chart language */
+.sip-results-page .results-hero{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:stretch;background:transparent;color:inherit;padding:0}
+.sip-results-page .hero-total{grid-column:2;grid-row:1;background:#fff;border:1px solid #e0e6e0;padding:30px 32px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.sip-results-page .hero-total .result-label{color:#668076}
+.sip-results-page .hero-total .primary-value{color:#172923}
+.sip-results-page .hero-total .result-subtitle{color:#718077;font-size:12px;line-height:1.7}
+.sip-results-page .result-inputs{grid-column:1;grid-row:1;background:#fff;border:1px solid #e0e6e0;padding:23px;display:block}
+.sip-results-page .result-inputs>.result-label{color:#668076;margin-bottom:18px}
+.sip-results-page .input-grid{display:block}
+.sip-results-page .sip-input-section{display:flex;flex-direction:column;gap:15px}
+.sip-results-page .result-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.sip-results-page .result-field span{font-size:10px;letter-spacing:.02em;color:#52645a;font-weight:600}
+.sip-results-page .result-field input{width:100%;min-width:0;border:1px solid #d7e0d8;background:#fbfcfa;border-radius:2px;padding:11px 12px;color:#24372d;font:12px "DM Sans",sans-serif;outline-color:#6c9580}
+.sip-results-page .sip-section-heading{font:600 13px Manrope,sans-serif;color:#294239;border-top:1px solid #e0e6e0;padding-top:16px;margin:3px 0 -2px}
+.sip-results-page .sip-toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10px;font-weight:600;color:#34483d}
+.sip-results-page .sip-toggle-row input{width:16px;height:16px;accent-color:#1d493a}
+.sip-results-page .result-field input:disabled{background:#f0f2ef;color:#9aa49d}
+.sip-results-page .result-field.is-disabled{opacity:.55}
+.sip-results-page .update-projection{width:100%;background:#1d493a;color:#fff;padding:13px}
+.sip-results-page .update-projection:hover{background:#2c654f}
+.sip-results-page .output-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.sip-results-page .output-metrics .metric{background:#fff;border:1px solid #e0e6e0;padding:17px 18px}
+.sip-results-page .output-metrics .metric span{font-size:10px;letter-spacing:0;color:#78847c}
+.sip-results-page .output-metrics .metric strong{font:700 17px Manrope;color:#263b30}
+.sip-results-page .results-chart-card{margin-top:16px}
+.sip-results-page .results-chart{min-height:0}
+.sip-results-page .chart-legend{justify-content:center;margin-top:8px}
+.sip-results-page .yearly-table-details{margin-top:18px}
+.sip-results-page .results-bottom{margin-top:16px}
+.sip-results-page .assumptions-card{margin:0}
+@media(max-width:760px){
+ .sip-results-page .results-hero{grid-template-columns:1fr}
+ .sip-results-page .result-inputs{grid-column:1;grid-row:1}
+ .sip-results-page .hero-total{grid-column:1;grid-row:2}
+ .sip-results-page .output-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:440px){.sip-results-page .output-metrics{grid-template-columns:1fr}}
