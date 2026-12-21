@@ -58,10 +58,10 @@ else{
   </div>`;
   const defaults={monthly:Number(initial.monthly)||10000,rate:initial.rate===undefined?12:Number(initial.rate),years:Number(initial.years)||20,stepup:initial.stepup===undefined?10:Number(initial.stepup),lumpsum:initial.lumpsum===undefined?1000000:Number(initial.lumpsum),inflation:initial.inflation===undefined?6:Number(initial.inflation)};
   for(const [key,value] of Object.entries(defaults))document.getElementById(key).value=value;
-  document.getElementById("stepup-enabled").addEventListener("change",event=>{
-    document.getElementById("stepup").disabled=!event.target.checked;
-    document.getElementById("stepup-field").classList.toggle("is-disabled",!event.target.checked);
-  });
+  const stepupToggle=document.getElementById("stepup-enabled");
+  const syncStepup=enabled=>{document.getElementById("stepup").disabled=!enabled;document.getElementById("stepup-field").classList.toggle("is-disabled",!enabled);};
+  syncStepup(stepupToggle.checked);
+  stepupToggle.addEventListener("change",event=>syncStepup(event.target.checked));
  }else{inputGrid.innerHTML=paramsForType[type].map(([key,label,value,step,min])=>field(key,label,value,step,min)).join("");inputGrid.querySelectorAll(".money-input").forEach(input=>input.addEventListener("input",()=>{input.value=formatIndianInput(input.value);}));}
  const calculate=()=>{
   const values=Object.fromEntries(new FormData(form).entries());
