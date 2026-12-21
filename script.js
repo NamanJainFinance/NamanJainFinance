@@ -18,8 +18,10 @@ const showError = (id, message) => { const el=document.getElementById(id); if(el
 document.getElementById("sip-calculate")?.addEventListener("click", () => {
   const p=val("sip-monthly"), annual=val("sip-rate"), years=val("sip-years");
   if (!(p>0) || !(annual>=0) || !(years>0) || ![p,annual,years].every(Number.isFinite)) return showError("sip-result","Please enter valid positive amounts and a valid rate/period.");
-  const n=Math.round(years*12), r=annual/100/12;
-  const fv = r===0 ? p*n : p*((Math.pow(1+r,n)-1)/r);
+  const n=Math.round(years*12), annualRate=annual/100;
+  const r=Math.pow(1+annualRate,1/12)-1;
+  // Matches Groww's published convention: effective monthly rate and contributions at the beginning of each month.
+  const fv = r===0 ? p*n : p*((Math.pow(1+r,n)-1)/r)*(1+r);
   const invested=p*n, gains=fv-invested;
   showError("sip-result",`Estimated corpus: ${inr(fv)} · Invested: ${inr(invested)} · Estimated gain: ${inr(gains)}`);
 });
