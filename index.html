@@ -128,8 +128,15 @@
           <article class="toolkit-card calculator-card fire-toolkit-card">
             <div class="toolkit-icon">FIRE</div><h3>FIRE & retirement planner</h3>
             <p>Estimate when your current investments could support retirement, test a target age and compare ways to close your savings gap.</p>
-            <a class="calc-button" href="fire-calculator.html" style="display:block;text-align:center;text-decoration:none">Open retirement planner ↗</a>
-            <small>Includes inflation-adjusted withdrawals, lifetime sustainability and three contribution strategies.</small>
+            <form id="fire-quick-form" class="fire-quick-form">
+              <label>Current age<input id="fire-quick-age" type="number" min="18" max="75" value="30" required></label>
+              <label>Monthly expenses today (₹)<input id="fire-quick-expense" type="number" min="0" step="1000" value="45000" required></label>
+              <label>Existing investments (₹)<input id="fire-quick-current" type="number" min="0" step="1000" value="0" required></label>
+              <label>Monthly SIP (₹)<input id="fire-quick-sip" type="number" min="0" step="500" value="15000" required></label>
+              <label>Target retirement age<input id="fire-quick-target" type="number" min="19" max="85" value="60" required></label>
+              <button class="calc-button" type="submit">Open retirement planner ↗</button>
+            </form>
+            <small>These starting values carry into the full planner, where you can edit inflation, returns, step-up and withdrawal assumptions.</small>
           </article>
           <article class="toolkit-card concept-card">
             <div class="toolkit-icon">101</div><h3>Finance concepts</h3>
