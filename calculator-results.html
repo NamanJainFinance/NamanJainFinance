@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personalised financial calculator results and projections.">
+  <meta name="theme-color" content="#f7f8f6">
+  <title>Calculator Results | Naman Jain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="calculator-results.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html#home"><span class="brand-mark">NJ</span><span>NAMAN JAIN<span class="brand-sub">INDEPENDENT RESEARCH</span></span></a>
+    <a class="nav-contact back-home" href="index.html#toolkit">Back to Finance Toolkit ↗</a>
+  </header>
+  <main class="section-wrap results-page">
+    <a class="back-link" href="index.html#toolkit">← Back to calculator</a>
+    <p class="eyebrow" id="result-kicker">FINANCE TOOLKIT / CALCULATION</p>
+    <h1 id="result-title">Your results</h1>
+    <p class="results-lede" id="result-lede">A breakdown based on the assumptions you entered.</p>
+    <section class="results-hero" aria-live="polite">
+      <div><p class="result-label" id="primary-label">TOTAL CORPUS</p><div class="primary-value" id="primary-value">—</div><p class="result-subtitle" id="primary-subtitle"></p></div>
+      <div class="result-metrics" id="result-metrics"></div>
+    </section>
+    <section class="results-chart-card">
+      <div class="chart-heading"><div><p class="eyebrow">PROJECTION</p><h2 id="chart-title">Growth over time</h2></div><span class="chart-note">Illustrative, not guaranteed</span></div>
+      <div id="results-chart" class="results-chart" role="img" aria-label="Calculation projection chart"></div>
+      <div class="chart-legend" id="chart-legend"></div>
+    </section>
+    <section class="results-bottom">
+      <article class="insight-card">
+        <p class="eyebrow"><span class="insight-spark">✳</span> QUICK INSIGHT</p>
+        <h2 id="insight-title">What the numbers tell you</h2>
+        <p id="insight-copy"></p>
+      </article>
+      <article class="assumptions-card">
+        <p class="eyebrow">YOUR INPUTS</p>
+        <h2>Calculation assumptions</h2>
+        <div id="assumptions-list"></div>
+      </article>
+    </section>
+    <p class="results-disclaimer" id="results-disclaimer">For educational and informational purposes only. Projections are based on the assumptions entered and are not guaranteed.</p>
+    <a class="button button-dark recalculate-button" href="index.html#toolkit">Try another calculation <span>↗</span></a>
+  </main>
+  <footer class="site-footer section-wrap"><a class="brand footer-brand" href="index.html#home"><span class="brand-mark">NJ</span><span>NAMAN JAIN<span class="brand-sub">INDEPENDENT RESEARCH</span></span></a><p>Independent research for educational and informational purposes only. Not investment advice.</p><span class="copyright">© <span id="year"></span> NAMAN JAIN</span></footer>
+  <script src="calculator-results.js"></script>
+</body>
+</html>
