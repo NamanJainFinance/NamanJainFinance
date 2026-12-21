@@ -46,14 +46,14 @@ else{
  if(type==="sip"){
   document.querySelector(".results-page").classList.add("sip-results-page");
   inputGrid.innerHTML=`<div class="sip-input-section">
-    <label class="result-field"><span>Monthly SIP (₹)</span><input type="number" id="monthly" name="monthly" min="1" step="500" required></label>
+    <label class="result-field"><span>Monthly SIP (₹)</span><input type="number" id="monthly" name="monthly" min="1" step="1" required></label>
     <label class="result-field"><span>Expected annual return (%)</span><input type="number" id="rate" name="rate" min="0" max="100" step=".1" required></label>
     <label class="result-field"><span>Investment horizon (years)</span><input type="number" id="years" name="years" min="1" max="60" step="1" required></label>
     <p class="sip-section-heading">Annual SIP step-up</p>
     <label class="sip-toggle-row"><span>Increase the SIP every year</span><input type="checkbox" id="stepup-enabled" ${initial.stepupEnabled!=="false"?"checked":""}></label>
     <label class="result-field" id="stepup-field"><span>Yearly increase (%)</span><input type="number" id="stepup" name="stepup" min="0" max="100" step="1" required></label>
     <p class="sip-section-heading">Lump sum and inflation</p>
-    <label class="result-field"><span>Lump sum at the start (optional) (₹)</span><input type="number" id="lumpsum" name="lumpsum" min="0" step="1000" required></label>
+    <label class="result-field"><span>Lump sum at the start (optional) (₹)</span><input type="number" id="lumpsum" name="lumpsum" min="0" step="1" required></label>
     <label class="result-field"><span>Inflation (%)</span><input type="number" id="inflation" name="inflation" min="0" max="30" step=".1" required></label>
   </div>`;
   const defaults={monthly:Number(initial.monthly)||10000,rate:initial.rate===undefined?12:Number(initial.rate),years:Number(initial.years)||20,stepup:initial.stepup===undefined?10:Number(initial.stepup),lumpsum:initial.lumpsum===undefined?1000000:Number(initial.lumpsum),inflation:initial.inflation===undefined?6:Number(initial.inflation)};
