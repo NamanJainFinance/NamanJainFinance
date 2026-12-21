@@ -49,3 +49,24 @@ document.getElementById("emi-calculate")?.addEventListener("click", () => {
   if (!(principal>0) || !(annual>=0) || !(years>0) || ![principal,annual,years].every(Number.isFinite)) return showError("emi-result","Please enter a positive loan amount and tenure, with a valid interest rate.");
   openCalculatorResults("emi",{principal,rate:annual,years});
 });
+
+const fireQuickForm=document.getElementById("fire-quick-form");
+fireQuickForm?.addEventListener("submit",event=>{
+  event.preventDefault();
+  const values={
+    age:val("fire-quick-age"),
+    expense:val("fire-quick-expense"),
+    current:val("fire-quick-current"),
+    sip:val("fire-quick-sip"),
+    target:val("fire-quick-target")
+  };
+  if(!Number.isFinite(values.age)||values.age<18||values.age>75||
+     !Number.isFinite(values.expense)||values.expense<0||
+     !Number.isFinite(values.current)||values.current<0||
+     !Number.isFinite(values.sip)||values.sip<0||
+     !Number.isFinite(values.target)||values.target<=values.age||values.target>85){
+    return window.alert("Please check your inputs. Target retirement age must be greater than your current age.");
+  }
+  const params=new URLSearchParams(Object.entries(values).map(([k,v])=>[k,String(v)]));
+  window.location.href="fire-calculator.html?"+params.toString();
+});
