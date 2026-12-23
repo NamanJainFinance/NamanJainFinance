@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practical finance calculators and explainers by Naman Jain.">
+  <meta name="theme-color" content="#f7f8f6">
+  <title>Finance Toolkit | Naman Jain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Naman Jain home">
+      <span class="brand-mark">NJ</span>
+      <span>NAMAN JAIN<span class="brand-sub">INDEPENDENT RESEARCH</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="nav">
+      <a href="index.html#research">Research</a>
+      <a href="index.html#writing">Writing</a>
+      <a href="finance-toolkit.html" aria-current="page">Finance Toolkit</a>
+      <a href="index.html#about">About</a>
+      <a class="nav-contact" href="index.html#contact">Get in touch <span>↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="toolkit-section" id="toolkit">
+      <div class="section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">04 / PRACTICAL RESOURCES</p><h2>Finance toolkit</h2></div>
+          <p class="section-note">A growing collection of simple calculators and explainers designed to make financial concepts easier to understand.</p>
+        </div>
+        <div class="toolkit-grid calculator-grid">
+          <article class="toolkit-card calculator-card">
+            <div class="toolkit-icon">SIP</div><h3>SIP calculator</h3>
+            <p>Estimate the future value of regular monthly investments.</p>
+            <a class="calc-button" href="calculator-results.html?type=sip" style="display:block;text-align:center;text-decoration:none">Open SIP calculator ↗</a>
+          </article>
+          <article class="toolkit-card calculator-card">
+            <div class="toolkit-icon">CAGR</div><h3>CAGR calculator</h3>
+            <p>Calculate the annualised growth rate between two values.</p>
+            <a class="calc-button" href="calculator-results.html?type=cagr" style="display:block;text-align:center;text-decoration:none">Open CAGR calculator ↗</a>
+          </article>
+          <article class="toolkit-card calculator-card">
+            <div class="toolkit-icon">EMI</div><h3>Loan & EMI calculator</h3>
+            <p>Estimate monthly instalments and total borrowing cost.</p>
+            <a class="calc-button" href="calculator-results.html?type=emi" style="display:block;text-align:center;text-decoration:none">Open EMI calculator ↗</a>
+          </article>
+          <article class="toolkit-card calculator-card fire-toolkit-card">
+            <div class="toolkit-icon">FIRE</div><h3>FIRE & retirement planner</h3>
+            <p>Estimate when your current investments could support retirement, test a target age and compare ways to close your savings gap.</p>
+            <a class="calc-button" href="fire-calculator.html" style="display:block;text-align:center;text-decoration:none">Open retirement planner ↗</a>
+          </article>
+          <article class="toolkit-card concept-card">
+            <div class="toolkit-icon">101</div><h3>Finance concepts</h3>
+            <p>Plain-English explainers covering financial statements, valuation, markets and investing terminology.</p>
+            <span>COMING SOON</span>
+          </article>
+        </div>
+        <p class="toolkit-disclaimer">Calculators will use user-entered assumptions and are for educational purposes. Outputs will not represent guaranteed investment returns or personalised financial advice.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer section-wrap">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark">NJ</span><span>NAMAN JAIN<span class="brand-sub">INDEPENDENT RESEARCH</span></span></a>
+    <p>Calculators are provided for educational and informational purposes only. Outputs are based on user-entered assumptions and are not investment advice or guaranteed outcomes.</p>
+    <span class="copyright">© <span id="year"></span> NAMAN JAIN</span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
