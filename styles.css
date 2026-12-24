@@ -90,3 +90,16 @@
 .calculator-card{min-height:215px;gap:10px}
 .calculator-card .calc-button{margin-top:auto;display:block;width:100%;text-align:center;text-decoration:none}
 .calculator-card p{min-height:52px}
+
+
+/* HUL research project artwork */
+.project-art-monogram{font:800 110px/.9 Manrope,sans-serif;letter-spacing:-.1em;position:relative;z-index:1}
+.project-art-monogram span{color:#658b78}
+.hul-art{background:linear-gradient(135deg,#dce9e1,#a9c8b8);color:#173b30}
+.hul-art:after{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(28,74,56,.18);border-radius:50%;right:-90px;top:45px;box-shadow:0 0 0 35px rgba(255,255,255,.08),0 0 0 70px rgba(255,255,255,.06)}
+.hul-art .project-art-monogram{font-size:100px;letter-spacing:-.09em}
+.hul-art .project-art-title{font:700 12px/1.55 Manrope,sans-serif;letter-spacing:.18em;position:relative;z-index:1}
+.motherson-art .project-art-monogram{font-size:110px}
+.document-downloads{margin:12px 0 0!important}
+.document-downloads .text-link{margin-left:0!important}
+@media(max-width:760px){.project-art-monogram{font-size:88px}.hul-art .project-art-monogram{font-size:84px}}
