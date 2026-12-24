@@ -105,6 +105,7 @@
 @media(max-width:760px){.project-art-monogram{font-size:88px}.hul-art .project-art-monogram{font-size:84px}}
 
 
-/* Fit single-page company one-pagers in the preview without an inner scroll */
-.onepager-preview-frame{width:100%;container-type:inline-size;overflow:hidden;background:#fff;border:1px solid #dfe6df}
-.pdf-preview-onepager{display:block;width:100%;height:141.4cqw;border:0;background:#fff}
+/* Responsive, single-page one-pager preview rendered without an embedded PDF scrollbar */
+.onepager-preview-frame{width:100%;overflow:hidden;background:#fff;border:1px solid #dfe6df}
+.onepager-canvas{display:block;width:100%;height:auto;background:#fff}
+.preview-fallback{padding:18px;color:#718077;font-size:12px}
